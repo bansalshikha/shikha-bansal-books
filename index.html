@@ -21,57 +21,45 @@
 
 <main class="catalog">
   <h2>📖 Our Books</h2>
-  <div class="book-grid" id="book-grid">
-    <!-- Books loaded dynamically -->
-  </div>
+  <div class="book-grid" id="book-grid"></div>
 </main>
 
 <footer class="site-footer">
   <p>Made with ❤️ by Shikha Bansal &nbsp;|&nbsp; <a href="mailto:shikhabansal.books@gmail.com">Contact</a></p>
-  <p style="margin-top:0.5rem;">© 2027 Shikha Bansal. All rights reserved.</p>
+  <p style="margin-top:0.4rem;">© 2027 Shikha Bansal. All rights reserved.</p>
 </footer>
 
 <script>
-// Auto-discover books from a catalog file
 async function loadCatalog() {
   const grid = document.getElementById('book-grid');
   try {
     const res = await fetch('catalog.json');
     const catalog = await res.json();
-
     for (const entry of catalog.books) {
-      const bookRes = await fetch(`books/${entry.id}/book.json`);
+      const bookRes = await fetch('books/' + entry.id + '/book.json');
       const book = await bookRes.json();
-
+      const hasInteractive = book.pages.some(function(p) { return p.interactive; });
       const card = document.createElement('a');
       card.className = 'book-card';
-      card.href = `books/${entry.id}/`;
-
-      const hasInteractive = book.pages.some(p => p.interactive);
-
-      card.innerHTML = `
-        <img src="books/${entry.id}/${book.cover}" alt="${book.title} cover" loading="lazy"
-             onerror="this.style.background='#FFE082'; this.alt='Cover coming soon';">
-        <div class="card-body">
-          <h3>${book.title}</h3>
-          <div class="author">by ${book.author}</div>
-          <p style="font-size:0.85rem; color:#666; margin-top:0.4rem;">${book.description}</p>
-          <div class="meta">
-            <span class="badge">Ages ${book.age}</span>
-            <span class="badge">${book.pages.length} pages</span>
-            ${hasInteractive ? '<span class="badge interactive">🎨 Interactive Coloring</span>' : ''}
-          </div>
-        </div>
-      `;
-
+      card.href = 'books/' + entry.id + '/';
+      card.innerHTML =
+        '<img class="card-cover" src="books/' + entry.id + '/' + book.cover + '" alt="' + book.title + ' cover" loading="lazy">' +
+        '<div class="card-body">' +
+          '<h3>' + book.title + '</h3>' +
+          '<div class="author">by ' + book.author + '</div>' +
+          '<p class="desc">' + book.description + '</p>' +
+          '<div class="meta">' +
+            '<span class="badge">Ages ' + book.age + '</span>' +
+            '<span class="badge">' + book.pages.length + ' pages</span>' +
+            (hasInteractive ? '<span class="badge interactive">🎨 Interactive Coloring</span>' : '') +
+          '</div>' +
+        '</div>';
       grid.appendChild(card);
     }
   } catch(e) {
     grid.innerHTML = '<p style="text-align:center;color:#999;grid-column:1/-1;">Loading books...</p>';
-    console.error('Error loading catalog:', e);
   }
 }
-
 loadCatalog();
 </script>
 

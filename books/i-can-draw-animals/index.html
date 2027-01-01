@@ -27,12 +27,12 @@
   </div>
 
   <div class="reader-nav">
-    <button id="prev-btn" aria-label="Previous page">◀</button>
+    <button class="nav-btn" id="prev-btn" aria-label="Previous page">◀</button>
     <span class="page-info" id="page-info">1 / 1</span>
-    <button id="next-btn" aria-label="Next page">▶</button>
+    <button class="nav-btn" id="next-btn" aria-label="Next page">▶</button>
   </div>
 
-  <div style="text-align:center;">
+  <div class="color-cta">
     <button class="color-btn" id="color-btn" style="display:none;">🎨 Color This Page!</button>
   </div>
 
@@ -46,13 +46,11 @@
 <script src="../../js/book-reader.js"></script>
 <script>
 async function init() {
-  const res = await fetch('book.json');
-  const book = await res.json();
-
+  var res = await fetch('book.json');
+  var book = await res.json();
   document.getElementById('book-title').textContent = book.title;
   document.getElementById('book-subtitle').textContent = book.subtitle;
   document.title = book.title + ' — Read Online';
-
   new BookReader(book, 'viewport');
 }
 init();
