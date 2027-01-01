@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Color — I Can Draw Animals!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body>
+
+<header class="site-header" style="padding:0.8rem 1rem;">
+  <h1 style="font-size:1.2rem;"><a href="../">← Back to Book</a></h1>
+</header>
+
+<div class="coloring-container">
+  <div class="coloring-header">
+    <h1 id="animal-name">🎨 Color Time!</h1>
+    <p id="animal-fact"></p>
+  </div>
+
+  <!-- Toolbar: Colors -->
+  <div class="toolbar">
+    <div class="color-palette" id="palette"></div>
+    <div class="toolbar-divider"></div>
+    <div class="tool-group">
+      <button class="tool-btn active" id="brush-tool" title="Brush">✏️</button>
+      <button class="tool-btn" id="eraser-tool" title="Eraser">🧹</button>
+    </div>
+    <div class="toolbar-divider"></div>
+    <input type="range" class="size-slider" id="size-slider" min="3" max="40" value="12" title="Brush size">
+  </div>
+
+  <!-- Canvas -->
+  <div class="canvas-wrapper" id="canvas-container"></div>
+
+  <!-- Action buttons -->
+  <div class="action-bar">
+    <button class="action-btn" id="undo-btn">↩ Undo</button>
+    <button class="action-btn" id="redo-btn">Redo ↪</button>
+    <button class="action-btn danger" id="clear-btn">🗑 Clear</button>
+    <button class="action-btn primary" id="save-btn">💾 Save Drawing</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <p><a href="../">← Back to Book</a></p>
+</footer>
+
+<script src="../../../js/coloring-engine.js"></script>
+<script>
+// Toddler-friendly color palette
+const COLORS = [
+  '#E53935', // Red
+  '#FF9800', // Orange
+  '#FFEB3B', // Yellow
+  '#4CAF50', // Green
+  '#2196F3', // Blue
+  '#9C27B0', // Purple
+  '#FF69B4', // Pink
+  '#795548', // Brown
+  '#000000', // Black
+  '#FFFFFF', // White
+];
+
+let engine;
+
+async function init() {
+  // Load book data
+  const bookRes = await fetch('../book.json');
+  const book = await bookRes.json();
+
+  // Find the page from URL params
+  const params = new URLSearchParams(window.location.search);
+  const pageId = params.get('page');
+  const page = book.pages.find(p => p.id === pageId);
+
+  if (!page) {
+    document.getElementById('animal-name').textContent = 'Page not found';
+    return;
+  }
+
+  // Set header
+  document.getElementById('animal-name').textContent = `🎨 Color the ${page.animal}!`;
+  document.title = `Color ${page.animal} — ${book.title}`;
+
+  // Find the example page for the fun fact
+  const examplePage = book.pages.find(p => p.animal === page.animal && p.type === 'example');
+  if (examplePage && examplePage.fact) {
+    document.getElementById('animal-fact').textContent = examplePage.fact;
+  }
+
+  // Initialize coloring engine
+  engine = new ColoringEngine('canvas-container');
+  await engine.loadImage('../' + page.image);
+
+  // Build color palette
+  const palette = document.getElementById('palette');
+  COLORS.forEach((color, i) => {
+    const swatch = document.createElement('div');
+    swatch.className = 'color-swatch' + (i === 0 ? ' active' : '');
+    swatch.style.background = color;
+    if (color === '#FFFFFF') swatch.style.border = '3px solid #ddd';
+    swatch.addEventListener('click', () => {
+      engine.setColor(color);
+      palette.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+      swatch.classList.add('active');
+      document.getElementById('brush-tool').classList.add('active');
+      document.getElementById('eraser-tool').classList.remove('active');
+    });
+    palette.appendChild(swatch);
+  });
+
+  // Tool buttons
+  document.getElementById('brush-tool').addEventListener('click', () => {
+    engine.setTool('brush');
+    document.getElementById('brush-tool').classList.add('active');
+    document.getElementById('eraser-tool').classList.remove('active');
+  });
+  document.getElementById('eraser-tool').addEventListener('click', () => {
+    engine.setTool('eraser');
+    document.getElementById('eraser-tool').classList.add('active');
+    document.getElementById('brush-tool').classList.remove('active');
+  });
+
+  // Brush size
+  document.getElementById('size-slider').addEventListener('input', e => {
+    engine.setBrushSize(parseInt(e.target.value));
+  });
+
+  // Action buttons
+  document.getElementById('undo-btn').addEventListener('click', () => engine.undo());
+  document.getElementById('redo-btn').addEventListener('click', () => engine.redo());
+  document.getElementById('clear-btn').addEventListener('click', () => {
+    if (confirm('Clear your drawing?')) engine.clear();
+  });
+  document.getElementById('save-btn').addEventListener('click', () => engine.save());
+}
+
+init();
+</script>
+
+</body>
+</html>

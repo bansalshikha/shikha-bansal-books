@@ -1,0 +1,310 @@
+/* ============================================
+   Shikha Bansal Books — Main Stylesheet
+   ============================================ */
+
+:root {
+  --primary: #E53935;
+  --primary-light: #FFCDD2;
+  --accent: #FFB74D;
+  --accent-light: #FFF8E1;
+  --bg: #FFFDE7;
+  --text: #333;
+  --text-light: #777;
+  --card-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  --radius: 16px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* === HEADER === */
+.site-header {
+  background: linear-gradient(135deg, var(--primary) 0%, #C62828 100%);
+  color: white;
+  padding: 1.5rem 2rem;
+  text-align: center;
+}
+.site-header h1 { font-size: 1.8rem; font-weight: 800; }
+.site-header h1 a { color: white; text-decoration: none; }
+.site-header p { font-size: 0.95rem; opacity: 0.9; margin-top: 0.25rem; }
+
+/* === HOMEPAGE === */
+.catalog { padding: 2rem; max-width: 1200px; margin: 0 auto; }
+.catalog h2 { font-size: 1.5rem; margin-bottom: 1.5rem; text-align: center; color: var(--primary); }
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.book-card {
+  background: white;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--text);
+  display: block;
+}
+.book-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+  text-decoration: none;
+}
+.book-card img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: var(--accent-light);
+}
+.book-card .card-body {
+  padding: 1rem 1.2rem 1.2rem;
+}
+.book-card h3 { font-size: 1.15rem; margin-bottom: 0.3rem; }
+.book-card .author { font-size: 0.85rem; color: var(--text-light); }
+.book-card .meta {
+  display: flex; gap: 0.5rem; margin-top: 0.6rem; flex-wrap: wrap;
+}
+.book-card .badge {
+  background: var(--accent-light);
+  color: #E65100;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.book-card .badge.interactive {
+  background: #E8F5E9;
+  color: #2E7D32;
+}
+
+/* === BOOK READER === */
+.reader-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.reader-header {
+  text-align: center;
+  padding: 1rem 0;
+}
+.reader-header h1 { font-size: 1.5rem; color: var(--primary); }
+.reader-header p { font-size: 0.9rem; color: var(--text-light); }
+
+.reader-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  touch-action: none;
+}
+
+.reader-viewport img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Page navigation */
+.reader-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1rem 0;
+}
+.reader-nav button {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: var(--primary);
+  color: white;
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.reader-nav button:hover { background: #C62828; }
+.reader-nav button:disabled { background: #ddd; cursor: default; }
+.reader-nav .page-info { font-size: 0.95rem; color: var(--text-light); min-width: 100px; text-align: center; }
+
+.color-btn {
+  display: inline-block;
+  margin-top: 0.8rem;
+  padding: 0.6rem 1.5rem;
+  background: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.color-btn:hover { background: #388E3C; }
+
+/* Page thumbnails */
+.reader-thumbnails {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.5rem 0 1rem;
+  scrollbar-width: thin;
+}
+.reader-thumbnails .thumb {
+  flex-shrink: 0;
+  width: 60px; height: 60px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.reader-thumbnails .thumb.active { border-color: var(--primary); }
+.reader-thumbnails .thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+/* === COLORING PAGE === */
+.coloring-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.coloring-header {
+  text-align: center;
+  padding: 0.5rem 0 1rem;
+}
+.coloring-header h1 { font-size: 1.4rem; color: var(--primary); }
+.coloring-header p { font-size: 0.9rem; color: var(--text-light); }
+
+.canvas-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  touch-action: none;
+  cursor: crosshair;
+}
+.canvas-wrapper canvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+}
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.8rem 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.color-palette {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.color-swatch {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.color-swatch:hover { transform: scale(1.15); }
+.color-swatch.active { border-color: var(--text); transform: scale(1.15); }
+
+.tool-group {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.tool-btn {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  border: 2px solid #e0e0e0;
+  background: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color 0.15s, background 0.15s;
+}
+.tool-btn:hover { border-color: var(--primary); }
+.tool-btn.active { border-color: var(--primary); background: var(--primary-light); }
+
+.size-slider {
+  width: 100px;
+  accent-color: var(--primary);
+}
+
+.toolbar-divider {
+  width: 1px; height: 30px; background: #e0e0e0; margin: 0 4px;
+}
+
+.action-bar {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  padding: 0.5rem 0 1rem;
+}
+.action-btn {
+  padding: 0.5rem 1.2rem;
+  border-radius: 25px;
+  border: 2px solid #e0e0e0;
+  background: white;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.action-btn:hover { border-color: var(--primary); color: var(--primary); }
+.action-btn.danger:hover { border-color: #E53935; color: #E53935; }
+.action-btn.primary {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+.action-btn.primary:hover { background: #C62828; }
+
+/* === FOOTER === */
+.site-footer {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-light);
+  font-size: 0.85rem;
+}
+.site-footer a { color: var(--primary); }
+
+/* === RESPONSIVE === */
+@media (max-width: 600px) {
+  .site-header h1 { font-size: 1.3rem; }
+  .book-grid { grid-template-columns: 1fr; }
+  .color-swatch { width: 34px; height: 34px; }
+  .tool-btn { width: 38px; height: 38px; }
+  .reader-nav button { width: 42px; height: 42px; }
+}

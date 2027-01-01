@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shikha Bansal Books — Fun Drawing & Activity Books for Kids</title>
+<meta name="description" content="Interactive drawing and activity books for toddlers by Shikha Bansal. Read online, color digitally, or buy the print version!">
+<meta property="og:title" content="Shikha Bansal Books">
+<meta property="og:description" content="Fun interactive drawing books for toddlers — read and color online!">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <h1><a href="/">📚 Shikha Bansal Books</a></h1>
+  <p>Fun drawing & activity books for little ones!</p>
+</header>
+
+<main class="catalog">
+  <h2>📖 Our Books</h2>
+  <div class="book-grid" id="book-grid">
+    <!-- Books loaded dynamically -->
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p>Made with ❤️ by Shikha Bansal &nbsp;|&nbsp; <a href="mailto:shikhabansal.books@gmail.com">Contact</a></p>
+  <p style="margin-top:0.5rem;">© 2027 Shikha Bansal. All rights reserved.</p>
+</footer>
+
+<script>
+// Auto-discover books from a catalog file
+async function loadCatalog() {
+  const grid = document.getElementById('book-grid');
+  try {
+    const res = await fetch('catalog.json');
+    const catalog = await res.json();
+
+    for (const entry of catalog.books) {
+      const bookRes = await fetch(`books/${entry.id}/book.json`);
+      const book = await bookRes.json();
+
+      const card = document.createElement('a');
+      card.className = 'book-card';
+      card.href = `books/${entry.id}/`;
+
+      const hasInteractive = book.pages.some(p => p.interactive);
+
+      card.innerHTML = `
+        <img src="books/${entry.id}/${book.cover}" alt="${book.title} cover" loading="lazy"
+             onerror="this.style.background='#FFE082'; this.alt='Cover coming soon';">
+        <div class="card-body">
+          <h3>${book.title}</h3>
+          <div class="author">by ${book.author}</div>
+          <p style="font-size:0.85rem; color:#666; margin-top:0.4rem;">${book.description}</p>
+          <div class="meta">
+            <span class="badge">Ages ${book.age}</span>
+            <span class="badge">${book.pages.length} pages</span>
+            ${hasInteractive ? '<span class="badge interactive">🎨 Interactive Coloring</span>' : ''}
+          </div>
+        </div>
+      `;
+
+      grid.appendChild(card);
+    }
+  } catch(e) {
+    grid.innerHTML = '<p style="text-align:center;color:#999;grid-column:1/-1;">Loading books...</p>';
+    console.error('Error loading catalog:', e);
+  }
+}
+
+loadCatalog();
+</script>
+
+</body>
+</html>

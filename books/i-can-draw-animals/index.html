@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Can Draw Animals! — Read Online</title>
+<meta name="description" content="Read 'I Can Draw Animals!' online — an interactive drawing book for toddlers by Shikha Bansal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <h1><a href="../../">📚 Shikha Bansal Books</a></h1>
+  <p><a href="../../" style="color:rgba(255,255,255,0.8);">← Back to all books</a></p>
+</header>
+
+<div class="reader-container">
+  <div class="reader-header">
+    <h1 id="book-title">I Can Draw Animals!</h1>
+    <p id="book-subtitle">My First Drawing Book for Toddlers</p>
+  </div>
+
+  <div class="reader-viewport" id="viewport" data-base-path=".">
+    <img id="page-img" src="" alt="Book page">
+  </div>
+
+  <div class="reader-nav">
+    <button id="prev-btn" aria-label="Previous page">◀</button>
+    <span class="page-info" id="page-info">1 / 1</span>
+    <button id="next-btn" aria-label="Next page">▶</button>
+  </div>
+
+  <div style="text-align:center;">
+    <button class="color-btn" id="color-btn" style="display:none;">🎨 Color This Page!</button>
+  </div>
+
+  <div class="reader-thumbnails" id="thumbnails"></div>
+</div>
+
+<footer class="site-footer">
+  <p>Made with ❤️ by Shikha Bansal</p>
+</footer>
+
+<script src="../../js/book-reader.js"></script>
+<script>
+async function init() {
+  const res = await fetch('book.json');
+  const book = await res.json();
+
+  document.getElementById('book-title').textContent = book.title;
+  document.getElementById('book-subtitle').textContent = book.subtitle;
+  document.title = book.title + ' — Read Online';
+
+  new BookReader(book, 'viewport');
+}
+init();
+</script>
+
+</body>
+</html>
